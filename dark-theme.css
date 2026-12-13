@@ -1,0 +1,34 @@
+/* Deep black and oxblood theme */
+:root{--bg:#020203;--panel:#080609;--panel2:#0d080b;--red:#3d0012;--red2:#8b002a;--gold:#76253b;--cream:#eadfe3;--muted:#958a8e;--line:#261018}
+body{background:radial-gradient(ellipse at 50% 0,#100309 0,#050406 42%,#020203 85%)}
+.kr,[lang="ko"]{display:none!important}
+.welcome-art{background:radial-gradient(circle,#30000f44,transparent 68%)}
+.halo{border-color:#57001966;box-shadow:0 0 100px #39001444,inset 0 0 55px #39001422}
+.rose{color:#72102b;text-shadow:0 0 48px #79002266}
+.welcome h1 em,.dash-intro h1 em,.admin-wrap h1 em{color:#d27b98}
+.primary{background:linear-gradient(130deg,#570019,#190008);border-color:#72112c}
+.primary:hover,.small-button.red{background:#790022;border-color:#8d1234}
+.destination-card{background:linear-gradient(145deg,#1b0912,#0b060a);border-color:#421326}
+.destination-card:hover,.film-card:hover{border-color:#75132f;box-shadow:0 14px 34px #31000f66}
+.destination-card:before{background:radial-gradient(circle at 95% 5%,#a3153d30,transparent 62%)}
+.card-icon,.petal b{color:#c13c65}.card-open,.reason b{color:#d27796}
+.progress{background:#211018}.progress i{background:#8b002a}
+.cinema-hero{background-image:linear-gradient(90deg,#020203f5 1%,#050406dd 52%,transparent),linear-gradient(0deg,#020203,transparent 65%),radial-gradient(ellipse at 70% 20%,#26000d,#050406 65%)}
+.cinema-logo,.hero-kicker{color:#d22c59}
+.film-card,.film-card:nth-child(n) .film-art{background:radial-gradient(circle at 50% 40%,#35001455,transparent 48%),linear-gradient(145deg,#10070b,#020203);border-color:#281018}
+.film-art .symbol{color:#d05b7c;text-shadow:0 0 32px #a40e3e99}.film-gradient{background:linear-gradient(transparent,#020203f5)}
+.destination-card,.film-detail,.reason,.game-box,.birthday-box,.future-box,.petal,.editor-form,.login-box,.admin-item,.modal-card{background:#080609;border-color:#281018}
+.letter{background:#080609;color:#eadfe3;border:1px solid #32101d}.letter p{color:#d3c5cb}
+.answer-choices button{background:#0d080b;border-color:#32101d}.answer-choices button:hover{border-color:#8b002a}
+.watch-window{background:#050406;border-color:#32101d}.watch-stage{background:#000;border-color:#211018}
+.letter p {
+  font-size: 24px;
+  line-height: 1.8;
+}
+
+@media (max-width: 560px) {
+  .letter p {
+    font-size: 20px;
+    line-height: 1.75;
+  }
+}
