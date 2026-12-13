@@ -122,6 +122,74 @@ app.delete('/api/admin/items/:id', requireAdmin, async (req, res) => {
     res.json({ ok: true });
   } catch (err) { console.error(err); res.status(500).json({ error: 'Could not delete this moment.' }); }
 });
+// ==========================================
+// PURU WEBSITE - SECURE BULK MIGRATION
+// ==========================================
+
+app.post('/api/admin/import-item', requireAdmin, upload.single('file'), async (req, res) => {
+  let uploadedPath = null;
+
+  try {
+    const item = JSON.parse(req.body.item || '{}');
+
+    if (!item.id || typeof item.id !== 'string') {
+      return res.status(400).json({ error: 'Invalid item ID.' });
+    }
+
+    const allowedFields = [
+      'id', 'destination', 'film', 'title', 'caption', 'date',
+      'type', 'mime', 'featured', 'thumbnail', 'slideshow',
+      'positionX', 'positionY', 'fit', 'createdAt'
+    ];
+
+    const clean = {};
+
+    for (const key of allowedFields) {
+      if (item[key] !== undefined) clean[key] = item[key];
+    }
+
+    clean.destination = String(clean.destination || 'story').slice(0, 40);
+    clean.film = String(clean.film || '').slice(0, 40);
+    clean.title = String(clean.title || '').slice(0, 160);
+    clean.caption = String(clean.caption || '').slice(0, 12000);
+    clean.date = String(clean.date || '').slice(0, 40);
+    clean.featured = bool(clean.featured);
+    clean.thumbnail = bool(clean.thumbnail);
+    clean.slideshow = bool(clean.slideshow);
+
+    clean.positionX = Math.max(0, Math.min(100, Number(clean.positionX ?? 50)));
+    clean.positionY = Math.max(0, Math.min(100, Number(clean.positionY ?? 50)));
+
+    const items = await getItems();
+
+    // Never overwrite an existing memory.
+    if (items.some(existing => existing.id === clean.id)) {
+      if (req.file?.path) await fs.unlink(req.file.path).catch(() => {});
+      return res.json({ ok: true, skipped: true, reason: 'Already exists' });
+    }
+
+    if (req.file) {
+      uploadedPath = req.file.path;
+      clean.type = req.file.mimetype.startsWith('video/') ? 'video' : 'image';
+      clean.mime = req.file.mimetype;
+      clean.url = `/media/${req.file.filename}`;
+      clean.storagePath = req.file.filename;
+    } else {
+      clean.type = clean.type || 'text';
+      clean.mime = clean.mime || '';
+      clean.url = '';
+    }
+
+    items.push(clean);
+    await saveItems(items);
+
+    res.status(201).json({ ok: true, item: clean });
+  } catch (err) {
+    if (uploadedPath) await fs.unlink(uploadedPath).catch(() => {});
+    console.error('Migration import error:', err);
+    res.status(400).json({ error: 'Could not import this memory.' });
+  }
+});
 app.get('*', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 app.use((err, _req, res, _next) => {
   console.error(err);
